@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PQC Steganography Research</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#05070a;
+color:white;
+line-height:1.7;
+scroll-behavior:smooth;
+}
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:center;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(10px);
+padding:14px;
+z-index:1000;
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover{
+color:#00e5ff;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:radial-gradient(circle at top,#10202b,#05070a);
+padding:40px;
+}
+
+.hero-card{
+max-width:900px;
+padding:60px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(255,255,255,0.1);
+border-radius:20px;
+backdrop-filter:blur(15px);
+text-align:center;
+}
+
+.hero h1{
+font-size:38px;
+margin-bottom:20px;
+}
+
+.hero p{
+opacity:.85;
+}
+
+.hero-buttons{
+margin-top:25px;
+}
+
+.btn{
+padding:12px 26px;
+border:none;
+background:#00e5ff;
+border-radius:25px;
+cursor:pointer;
+margin-right:10px;
+}
+
+.btn-outline{
+padding:12px 26px;
+border-radius:25px;
+border:1px solid #00e5ff;
+background:none;
+color:#00e5ff;
+}
+
+section{
+padding:100px 10%;
+}
+
+h2{
+color:#00e5ff;
+margin-bottom:30px;
+font-size:30px;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.feature-card{
+padding:30px;
+border-radius:14px;
+background:#0d141b;
+border:1px solid rgba(255,255,255,0.08);
+transition:.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-8px);
+border-color:#00e5ff;
+}
+
+.icon{
+font-size:28px;
+margin-bottom:10px;
+}
+
+.objective-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.objective-card{
+padding:25px;
+background:#101820;
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.objective-card span{
+font-size:26px;
+font-weight:bold;
+color:#00e5ff;
+display:block;
+margin-bottom:10px;
+}
+
+.architecture-flow{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.architecture-flow div{
+padding:16px 24px;
+background:#0f1b22;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.team-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.team-card{
+background:#0d141b;
+border-radius:15px;
+padding:30px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.team-card img{
+width:120px;
+height:120px;
+object-fit:cover;
+border-radius:50%;
+margin-bottom:15px;
+border:3px solid #00e5ff;
+}
+
+.results-images{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+margin-top:40px;
+}
+
+.result-card{
+background:#0d141b;
+border-radius:12px;
+padding:20px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.result-card:hover{
+transform:translateY(-6px);
+border-color:#00e5ff;
+}
+
+.result-card img{
+width:100%;
+border-radius:10px;
+margin-bottom:15px;
+}
+
+footer{
+text-align:center;
+padding:40px;
+background:#020409;
+color:#aaa;
+}
+.crypto-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.crypto-card{
+background:#0f1821;
+padding:25px;
+border-radius:12px;
+border:1px solid rgba(255,255,255,0.08);
+text-align:center;
+transition:0.3s;
+}
+
+.crypto-card:hover{
+border-color:#00e5ff;
+transform:translateY(-6px);
+}
+
+.results-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-bottom:40px;
+}
+
+.results-card{
+background:#0d141b;
+padding:20px;
+border-radius:10px;
+border:1px solid rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.results-card:hover{
+border-color:#00e5ff;
+transform:translateY(-5px);
+}
+
+.results-card h4{
+color:#00e5ff;
+margin-bottom:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+<a href="#about">About</a>
+<a href="#problem">Problem</a>
+<a href="#objectives">Objectives</a>
+<a href="#architecture">Architecture</a>
+<a href="#features">Features</a>
+<a href="#technologies">Technologies</a>
+<a href="#results">Results</a>
+<a href="#team">Team</a>
+</nav>
+
+<div class="hero">
+
+<div class="hero-card">
+
+<h1>
+A Post-Quantum Cryptosystem Integrated with Machine Learning-Based Multi-Layer Steganography
+</h1>
+
+<p>
+A research project exploring secure covert communication using machine learning-driven steganography analysis combined with post-quantum cryptographic security.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn" onclick="document.getElementById('about').scrollIntoView()">Explore Research</button>
+
+<button class="btn-outline" onclick="document.getElementById('architecture').scrollIntoView()">View Architecture</button>
+
+</div>
+
+</div>
+
+</div>
+
+<section id="about">
+
+<h2>About the Project</h2>
+
+<p>
+Cryptography protects message content but does not hide the existence of communication.  
+Steganography hides data inside multimedia carriers such as images and audio signals.
+
+This research introduces a hybrid framework combining machine learning-based
+pre-embedding analysis with post-quantum cryptographic preprocessing to improve
+security, imperceptibility, and resistance to future quantum attacks.
+</p>
+
+</section>
+
+<section id="problem">
+
+<h2>Research Problem</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<div class="icon">🔍</div>
+<h3>Blind Embedding</h3>
+<p>Traditional steganography embeds data without analyzing perceptual sensitivity.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">⚛️</div>
+<h3>Quantum Threats</h3>
+<p>Classical cryptography such as RSA and ECC may become vulnerable under quantum computing.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">📦</div>
+<h3>High Entropy Payload</h3>
+<p>Encrypted payloads introduce statistical irregularities during embedding.</p>
+</div>
+
+<div class="feature-card">
+<div class="icon">🔗</div>
+<h3>Lack of Integration</h3>
+<p>Few frameworks combine ML analysis with post-quantum cryptography.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="objectives">
+
+<h2>Research Objectives</h2>
+
+<div class="objective-grid">
+
+<div class="objective-card">
+<span>01</span>
+Develop ML models for image and audio steganography analysis.
+</div>
+
+<div class="objective-card">
+<span>02</span>
+Predict safe embedding capacity before embedding.
+</div>
+
+<div class="objective-card">
+<span>03</span>
+Generate heatmaps identifying perceptually safe hiding regions.
+</div>
+
+<div class="objective-card">
+<span>04</span>
+Integrate post-quantum cryptography for payload security.
+</div>
+
+<div class="objective-card">
+<span>05</span>
+Evaluate robustness against compression and noise.
+</div>
+
+<div class="objective-card">
+<span>06</span>
+Assess system performance and feasibility.
+</div>
+
+</div>
+
+</section>
+
+<section id="architecture">
+
+<h2>System Architecture</h2>
+
+<div class="architecture-flow">
+
+<div>Payload</div>
+<div>PQC Encryption</div>
+<div>Media Analysis</div>
+<div>Feature Extraction</div>
+<div>ML Model</div>
+<div>Capacity Prediction</div>
+<div>Heatmap</div>
+<div>Embedding</div>
+
+</div>
+
+</section>
+
+<section id="features">
+
+<h2>Key Features</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">Machine learning steganography analysis</div>
+<div class="feature-card">Heatmap-based embedding guidance</div>
+<div class="feature-card">Safe capacity prediction</div>
+<div class="feature-card">Image and audio analysis</div>
+<div class="feature-card">Post-quantum cryptographic security</div>
+<div class="feature-card">Modular research architecture</div>
+
+</div>
+
+</section>
+
+<section id="technologies">
+
+<h2>Technologies Used</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">Python</div>
+<div class="feature-card">PyTorch</div>
+<div class="feature-card">FastAPI</div>
+<div class="feature-card">OpenCV</div>
+<div class="feature-card">NumPy</div>
+<div class="feature-card">Matplotlib</div>
+
+</div>
+
+<h3 style="margin-top:40px">Cryptographic Algorithms</h3>
+
+<div class="crypto-grid">
+
+<div class="crypto-card">
+<h4>Kyber</h4>
+<p>Post-Quantum Key Encapsulation mechanism used for secure key exchange.</p>
+</div>
+
+<div class="crypto-card">
+<h4>Dilithium</h4>
+<p>Post-Quantum Digital Signature scheme providing authentication and integrity.</p>
+</div>
+
+<div class="crypto-card">
+<h4>AES-256</h4>
+<p>Symmetric encryption algorithm used to securely encrypt payload data.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="results">
+
+<h2>Results & Outputs</h2>
+
+<div class="results-grid">
+
+<div class="results-card">
+<h4>Capacity Estimation</h4>
+<p>Accurate estimation of safe embedding capacity for multimedia carriers.</p>
+</div>
+
+<div class="results-card">
+<h4>Heatmap Detection</h4>
+<p>Heatmap visualization identifies perceptually safe hiding locations.</p>
+</div>
+
+<div class="results-card">
+<h4>High Perceptual Quality</h4>
+<p>Embedded media preserves visual and audio quality.</p>
+</div>
+
+<div class="results-card">
+<h4>Robustness</h4>
+<p>System remains stable under noise and compression distortions.</p>
+</div>
+
+<div class="results-card">
+<h4>PQC Integration</h4>
+<p>Successful integration of Kyber, Dilithium and AES-256 cryptography.</p>
+</div>
+
+</div>
+
+<div class="results-images">
+
+<div class="result-card">
+
+<img src="images/embedded-image.png">
+
+<h3>Embedded Image Result</h3>
+
+<p>
+Image steganography result showing encrypted payload hidden within the carrier image while maintaining high visual quality.
+</p>
+
+</div>
+
+<div class="result-card">
+
+<img src="images/embedded-audio.png">
+
+<h3>Embedded Audio Result</h3>
+
+<p>
+Audio steganography experiment demonstrating successful payload embedding with minimal signal distortion.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="team">
+
+<h2>Research Team</h2>
+
+<div class="team-grid">
+
+<div class="team-card">
+<img src="images/samoda.jpeg">
+<h3>S.C. Ediriweera</h3>
+<p>ICT/21/836</p>
+<p>Research Student</p>
+</div>
+
+<div class="team-card">
+<img src="images/dilshan.jpeg">
+<h3>H.G.S.N. Dilshan</h3>
+<p>ICT/21/832</p>
+<p>Research Student</p>
+</div>
+
+<div class="team-card">
+<img src="images/madusha.jpeg">
+<h3>A.G.G.M.L. Kumara</h3>
+<p>ICT/21/875</p>
+<p>Research Student</p>
+</div>
+
+</div>
+
+<h2 style="margin-top:70px">Supervision</h2>
+
+<div class="team-grid">
+
+<div class="team-card">
+<img src="images/nalaka.jpg">
+<h3>Dr. Nalaka Lankasena</h3>
+<p>Senior Lecturer</p>
+<p>Supervisor</p>
+</div>
+
+<div class="team-card">
+<img src="images/dimalsha.jpeg">
+<h3>P.K.Y. Dimalsha</h3>
+<p>Co-Supervisor</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+University of Sri Jayewardenepura  <br>
+Faculty of Technology  <br>
+Department of ICT  
+
+<br><br>
+
+Final Year Research Project — 2026
+
+</footer>
+
+</body>
+</html>
